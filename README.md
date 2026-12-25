@@ -1,8 +1,16 @@
 # Statik IP Çakışma Tespit
 
+[![CI](https://github.com/erencakir404/Statik-IP-Cakisma-Tespit/actions/workflows/ci.yml/badge.svg)](https://github.com/erencakir404/Statik-IP-Cakisma-Tespit/actions/workflows/ci.yml)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+
 Kurumsal ağlarda **IP çakışmalarını tespit eden**, statik atama için **güvenli boş IP öneren** ve
 **IP-MAC envanterini geçmişiyle tutan** bir ağ yönetim aracı. Ağ, sistem ve siber güvenlik
 ekiplerinin günlük işini kolaylaştırmak için tasarlandı.
+
+> **English Overview:** *Statik IP Çakışma Tespit (`ipco`)* is an open-source enterprise network tool for **ARP-based IP conflict detection** (active + passive raw ARP sniffing via Scapy), **randomized MAC filtering** (separating Android/iOS private Wi-Fi addresses from true conflicts), **safe free-IP recommendation** with SQLite history, multi-VLAN ARP/DHCP import, a **FastAPI web dashboard**, Docker support, and color-coded Excel reporting.
 
 > Coşkunöz Holding BT Sistem ve Altyapı departmanındaki stajda geliştirilen aracın
 > (bkz. `staj_surumu/`) geliştirilmiş ve yeniden tasarlanmış sürümüdür.
