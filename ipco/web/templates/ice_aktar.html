@@ -1,0 +1,10 @@
+{% extends "taban.html" %}{% block icerik %}
+<h1>İçe aktar</h1>
+<p class="soluk">ARP taraması yalnızca sunucunun bulunduğu VLAN'ı görür. Diğer VLAN'lar için router/core switch ARP tablosunu ya da DHCP kira kayıtlarını buraya yapıştırın.</p>
+{% if sonuc and sonuc.hata %}<div class="uyari">{{ sonuc.hata }}</div><br>{% endif %}
+<div class="kutu"><form method="post" enctype="multipart/form-data">
+<p><label><input type="radio" name="tur" value="arp" checked> ARP tablosu</label> <span class="soluk">— Cisco <code>show ip arp</code>, HP/Aruba <code>show arp</code>, Windows/Linux <code>arp -a</code>, <code>ip neigh</code></span></p>
+<p><label><input type="radio" name="tur" value="dhcp"> DHCP kiraları (CSV)</label> <span class="soluk">— <code>Get-DhcpServerv4Scope | Get-DhcpServerv4Lease | Export-Csv kiralar.csv -NoTypeInformation</code></span></p>
+<p><input name="etiket" placeholder="Etiket (ör. Core SW VLAN 20)" size="40"></p>
+<p><textarea name="metin" rows="12" style="width:100%" placeholder="Çıktıyı buraya yapıştırın…"></textarea></p>
+<p>ya da dosya: <input type="file" name="dosya"></p><button>İçe aktar ve analiz et</button></form></div>{% endblock %}

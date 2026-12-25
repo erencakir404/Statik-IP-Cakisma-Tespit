@@ -1,0 +1,8 @@
+{% extends "taban.html" %}{% block icerik %}
+<h1>Envanter</h1>
+<div class="kutu"><form class="satir"><input name="q" value="{{ q }}" placeholder="IP, MAC, hostname, üretici, sorumlu…" size="40"><button>Ara</button>
+<a class="dugme" href="/cihazlar/excel" style="margin-left:auto">Excel olarak indir</a></form></div>
+<div class="kutu"><table><tr><th>Son IP</th><th>MAC / Üretici</th><th>Hostname</th><th>Cihaz adı · Sorumlu · Not</th><th>Son görülme</th></tr>
+{% for c in cihazlar %}<tr><td><a class="mono" href="/ip/{{ c.son_ip }}">{{ c.son_ip }}</a></td><td><span class="mono">{{ c.mac }}</span><br><span class="soluk">{{ c.uretici or '-' }}</span></td><td>{{ c.hostname or '-' }}</td>
+<td><form class="satir" method="post" action="/cihaz/{{ c.mac }}"><input name="cihaz_adi" value="{{ c.cihaz_adi or '' }}" placeholder="Cihaz adı" size="12"><input name="sorumlu" value="{{ c.sorumlu or '' }}" placeholder="Sorumlu" size="10"><input name="notlar" value="{{ c.notlar or '' }}" placeholder="Not" size="12"><button class="ikincil">Kaydet</button></form></td>
+<td class="soluk">{{ c.son_gorulme }}</td></tr>{% else %}<tr><td colspan="5" class="soluk">Kayıt yok. Bir tarama yapın ya da içe aktarın.</td></tr>{% endfor %}</table></div>{% endblock %}

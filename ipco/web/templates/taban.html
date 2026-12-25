@@ -1,0 +1,8 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block baslik %}IP Çakışma Önleyici{% endblock %}</title><link rel="stylesheet" href="/static/stil.css"></head><body>
+<header><a class="logo" href="/">IP Çakışma Önleyici</a>
+<nav><a href="/">Panel</a><a href="/aglar">Ağlar</a><a href="/bos-ip">Boş IP Bul</a><a href="/olaylar">Olaylar</a><a href="/cihazlar">Envanter</a><a href="/ice-aktar">İçe Aktar</a></nav>
+{% if masaustu %}<form method="post" action="/kapat"><button class="ikincil" title="Uygulamayı kapat">Kapat</button></form>{% endif %}
+<form action="/ara"><input name="q" placeholder="IP, MAC, hostname ara…"></form></header>
+<main>{% block icerik %}{% endblock %}</main>
+<footer style="text-align:center;padding:16px" class="soluk">v{{ surum }}</footer></body></html>

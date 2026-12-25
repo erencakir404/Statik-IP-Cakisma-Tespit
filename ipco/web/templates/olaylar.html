@@ -1,0 +1,9 @@
+{% extends "taban.html" %}{% block icerik %}
+<h1>Olaylar</h1><p>{% if hepsi %}<a href="/olaylar">Yalnızca açık olanlar</a>{% else %}<a href="/olaylar?hepsi=1">Çözülenler dahil tümü</a>{% endif %}</p>
+<div class="kutu"><table><tr><th>Zaman</th><th>Tür</th><th>IP</th><th>MAC'ler</th><th>Açıklama</th><th>İşlem</th></tr>
+{% for o in olaylar %}<tr><td class="soluk">{{ o.zaman }}</td><td><span class="rozet r-{{ o.tur }}">{{ o.tur.replace('_',' ') }}</span></td><td><a class="mono" href="/ip/{{ o.ip }}">{{ o.ip }}</a></td>
+<td class="mono">{{ o.macler|join('<br>')|safe }}</td><td>{{ o.aciklama }}</td>
+<td>{% if o.cozuldu %}<span class="soluk">Çözüldü ({{ o.cozen }}){% if o.cozum_notu %}: {{ o.cozum_notu }}{% endif %}</span>{% else %}
+<form method="post" action="/olay/{{ o.id }}/coz"><input type="hidden" name="ip" value="{{ o.ip }}"><input type="hidden" name="macler" value="{{ o.macler|join(',') }}">
+<input name="notu" placeholder="Çözüm notu" size="16"><br><label class="soluk"><input type="checkbox" name="izinli" value="true"> Bu eşleşmeye izin ver (HSRP/VRRP vb.)</label><br><button class="ikincil">Çözüldü</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="soluk">Olay yok.</td></tr>{% endfor %}</table></div>{% endblock %}

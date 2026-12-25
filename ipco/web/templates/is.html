@@ -1,0 +1,10 @@
+{% extends "taban.html" %}{% block icerik %}
+<h1>Tarama sürüyor · <span class="mono">{{ is_.aralik }}</span></h1>
+<div class="kutu"><div class="cubuk"><div id="c" style="width:0%"></div></div><p id="d" class="soluk">Başlatılıyor…</p></div>
+<script>
+async function yokla(){const r=await fetch('/api/is/{{ is_id }}');const j=await r.json();
+document.getElementById('c').style.width=Math.round(j.ilerleme*100)+'%';
+if(j.durum==='bitti'){location.href='/tarama/'+j.tarama_id;return}
+if(j.durum==='hata'){document.getElementById('d').textContent='Hata: '+j.hata;return}
+document.getElementById('d').textContent='Ağ dinleniyor ve ARP istekleri gönderiliyor… %'+Math.round(j.ilerleme*100);setTimeout(yokla,1000)}
+yokla();</script>{% endblock %}

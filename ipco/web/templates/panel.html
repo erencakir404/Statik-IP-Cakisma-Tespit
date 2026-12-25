@@ -1,0 +1,27 @@
+{% extends "taban.html" %}{% block icerik %}
+<h1>Panel</h1>
+<div class="kutu"><form class="satir" method="post" action="/tara">
+<label>IP aralığı<input name="aralik" list="aglistesi" required placeholder="192.168.1.0/24 veya 192.168.1.1-254" size="30" value="{{ ana.onerilen_tarama if ana else (son.aralik if son and ' ' not in son.aralik else '') }}"></label>
+<datalist id="aglistesi">{% for a in yerel %}<option value="{{ a.onerilen_tarama }}">{{ a.arayuz }}{% if a.ana %} (bu bilgisayarın ağı){% endif %}</option>{% endfor %}{% for k in kayitli %}<option value="{{ k.cidr }}">{% if k.vlan %}VLAN {{ k.vlan }} {% endif %}{{ k.ad or '' }}</option>{% endfor %}</datalist>
+<label>Yöntem<select name="yontem">{% for d, ad in [('otomatik','Otomatik'),('arp','ARP (kesin çakışma tespiti)'),('ping','Ping + ARP tablosu (sürücüsüz)'),('demo','Demo (ağ olmadan)')] %}<option value="{{ d }}" {% if yontem==d %}selected{% endif %}>{{ ad }}</option>{% endfor %}</select></label>
+<label>Dinleme süresi (sn)<input name="sure" type="number" value="15" min="3" max="120" style="width:90px"></label>
+<button>Taramayı başlat</button></form>
+{% if ana %}<p style="margin:8px 0 0">Bu bilgisayarın ağı otomatik algılandı: <b class="mono">{{ ana.ag }}</b> · mask <span class="mono">{{ ana.mask }}</span> · gateway <span class="mono">{{ ana.gateway or '-' }}</span> · kart: {{ ana.arayuz }} <a href="/aglar">(tüm ağlar ve VLAN'lar)</a></p>{% if ana.uyari %}<p class="uyari">{{ ana.uyari }}</p>{% endif %}{% endif %}
+{% if not ham_paket %}<p class="uyari" style="margin:8px 0 0">Bu bilgisayarda ham paket desteği yok (Windows'ta Npcap kurulu değil). Otomatik mod "ping + ARP tablosu" yöntemini kullanır: aktif/boş IP ve envanter çalışır, ancak aynı anda gerçekleşen çakışmalar görülemez. Kesin tespit için Npcap kurun ya da aracı bir Linux sunucuda çalıştırın.</p>{% endif %}
+<p class="soluk" style="margin:8px 0 0">Süre uzadıkça aralıklı açılan cihazlardan kaynaklı çakışmaları yakalama olasılığı artar.</p></div>
+{% if son %}{% set o = son.ozet %}
+<h2>Son tarama · {{ son.aralik }} · {{ son.bitis }}</h2>
+<div class="kartlar">
+<div class="kart"><div class="sayi">{{ o.TOPLAM }}</div><div class="ad">Taranan IP</div></div>
+<div class="kart"><div class="sayi" style="color:var(--aktif)">{{ o.AKTIF }}</div><div class="ad">Aktif</div></div>
+<div class="kart"><div class="sayi" style="color:var(--bos)">{{ o.BOS }}</div><div class="ad">Boş</div></div>
+<div class="kart"><div class="sayi" style="color:var(--cakisma)">{{ o.CAKISMA }}</div><div class="ad">Çakışma</div></div>
+<div class="kart"><div class="sayi" style="color:var(--supheli)">{{ o.SUPHELI }}</div><div class="ad">Şüpheli</div></div>
+<div class="kart"><div class="sayi">{{ cihaz_sayisi }}</div><div class="ad">Envanterdeki cihaz</div></div>
+</div><p><a href="/tarama/{{ son.id }}">Ayrıntıları ve IP haritasını gör →</a></p>{% endif %}
+<h2>Açık olaylar</h2><div class="kutu">{% if olaylar %}<table><tr><th>Zaman</th><th>Tür</th><th>IP</th><th>Açıklama</th></tr>
+{% for o in olaylar %}<tr><td class="soluk">{{ o.zaman }}</td><td><span class="rozet r-{{ o.tur }}">{{ o.tur.replace('_',' ') }}</span></td><td><a class="mono" href="/ip/{{ o.ip }}">{{ o.ip }}</a></td><td>{{ o.aciklama }}</td></tr>{% endfor %}</table>
+<p><a href="/olaylar">Tüm olaylar →</a></p>{% else %}<span class="soluk">Açık olay yok.</span>{% endif %}</div>
+<h2>Son taramalar</h2><div class="kutu"><table><tr><th>#</th><th>Aralık</th><th>Yöntem</th><th>Zaman</th><th>Aktif</th><th>Çakışma</th></tr>
+{% for t in taramalar %}<tr><td><a href="/tarama/{{ t.id }}">{{ t.id }}</a></td><td class="mono">{{ t.aralik }}</td><td>{{ t.yontem }}</td><td class="soluk">{{ t.baslangic }}</td><td>{{ t.ozet.AKTIF if t.ozet else '-' }}</td><td>{{ t.ozet.CAKISMA if t.ozet else '-' }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "taban.html" %}{% block icerik %}
+<h1>Boş IP bul</h1>
+<div class="kutu"><form class="satir"><label>Aralık<input name="aralik" value="{{ aralik }}" required placeholder="10.10.20.0/24" size="28"></label>
+<label>Kaç adres<input name="adet" type="number" value="{{ adet }}" min="1" max="50" style="width:80px"></label>
+<label>Son kaç gündür kullanılmamış<input name="gun" type="number" value="{{ gun }}" min="0" style="width:80px"></label><button>Bul</button></form>
+<p class="soluk" style="margin:8px 0 0">Öneriler: rezerve edilmemiş, son {{ gun }} günde envanterde görülmemiş ve şu an ARP/ping'e cevap vermeyen adreslerdir. Kapalı bir cihazın IP'sini yanlışlıkla başkasına vermeyi önler.</p></div>
+{% if hata %}<div class="uyari">{{ hata }}</div>{% endif %}
+{% if oneriler %}<div class="kutu"><table><tr><th>IP</th><th>Güven</th><th>Neden</th><th>Rezerve et</th></tr>
+{% for o in oneriler %}<tr><td class="mono"><a href="/ip/{{ o.ip }}">{{ o.ip }}</a></td><td>{{ o.guven }}</td><td class="soluk">{{ o.nedenler|join(' · ') }}</td>
+<td><form class="satir" method="post" action="/rezerve"><input type="hidden" name="ip" value="{{ o.ip }}"><input type="hidden" name="geri" value="/bos-ip?aralik={{ aralik|urlencode }}&adet={{ adet }}&gun={{ gun }}">
+<input name="kime" placeholder="Cihaz / kişi" required size="14"><input name="aciklama" placeholder="Not" size="14"><button>Rezerve et</button></form></td></tr>{% endfor %}</table></div>
+{% elif aralik and not hata %}<div class="uyari">Bu aralıkta koşulları sağlayan boş adres bulunamadı.</div>{% endif %}
+{% if rezervasyonlar %}<h2>Rezervasyonlar</h2><div class="kutu"><table><tr><th>IP</th><th>Kime</th><th>Not</th><th>Zaman</th><th></th></tr>
+{% for ip, r in rezervasyonlar.items() %}<tr><td class="mono">{{ ip }}</td><td>{{ r.kime }}</td><td>{{ r.aciklama }}</td><td class="soluk">{{ r.zaman }}</td>
+<td><form method="post" action="/rezerve/{{ ip }}/kaldir"><button class="ikincil">Kaldır</button></form></td></tr>{% endfor %}</table></div>{% endif %}
+{% endblock %}

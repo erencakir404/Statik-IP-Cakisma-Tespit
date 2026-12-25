@@ -1,0 +1,12 @@
+# Linux sunucuda: docker compose up -d   →  http://SUNUCU_IP:8080
+services:
+  ipco:
+    build: .
+    network_mode: host          # ARP taraması için sunucunun ağ kartına doğrudan erişim
+    cap_add: [NET_RAW, NET_ADMIN]
+    environment:
+      IPCO_KULLANICI: admin
+      IPCO_PAROLA: degistirin    # panel parolası
+    volumes:
+      - ./veri:/veri
+    restart: unless-stopped

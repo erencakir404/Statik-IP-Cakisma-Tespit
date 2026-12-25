@@ -1,0 +1,8 @@
+{% extends "taban.html" %}{% block icerik %}
+<h1 class="mono">{{ bilgi.ip }}</h1>
+{% if bilgi.rezervasyon %}<div class="uyari">Rezerve: {{ bilgi.rezervasyon.kime }} — {{ bilgi.rezervasyon.aciklama }}</div><br>{% endif %}
+{% if bilgi.farkli_mac_sayisi > 1 %}<div class="uyari">Bu IP geçmişte {{ bilgi.farkli_mac_sayisi }} farklı MAC adresiyle görüldü.</div><br>{% endif %}
+<h2>IP-MAC geçmişi</h2><div class="kutu">{% if bilgi.gecmis %}<table><tr><th>MAC</th><th>Üretici</th><th>Hostname</th><th>Cihaz adı / Sorumlu</th><th>İlk görülme</th><th>Son görülme</th><th>Kaynak</th></tr>
+{% for g in bilgi.gecmis %}<tr><td class="mono">{{ g.mac }}</td><td>{{ bilgi.ureticiler[g.mac] or '-' }}</td><td>{{ g.hostname or '-' }}</td><td>{{ g.cihaz_adi or '' }} {% if g.sorumlu %}<span class="soluk">({{ g.sorumlu }})</span>{% endif %}</td>
+<td class="soluk">{{ g.ilk_gorulme }}</td><td class="soluk">{{ g.son_gorulme }}</td><td class="soluk">{{ g.kaynak }}</td></tr>{% endfor %}</table>
+{% else %}<span class="soluk">Bu IP envanterde hiç görülmedi.</span>{% endif %}</div>{% endblock %}

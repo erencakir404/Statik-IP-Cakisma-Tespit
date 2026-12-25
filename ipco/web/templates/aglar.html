@@ -1,0 +1,33 @@
+{% extends "taban.html" %}{% block icerik %}
+<h1>Ağlar ve VLAN'lar</h1>
+{% if mesaj %}<div class="uyari">{{ mesaj }}</div><br>{% endif %}
+<h2>Bu bilgisayarın bağlı olduğu ağlar (otomatik algılandı)</h2>
+<div class="kutu"><table><tr><th>Kart</th><th>IP / Mask</th><th>Ağ</th><th>Kullanılabilir aralık</th><th>Gateway</th><th></th></tr>
+{% for a in yerel %}<tr><td>{{ a.arayuz }}{% if a.ana %} <span class="rozet r-AKTIF">ana ağ</span>{% endif %}{% if a.sanal %} <span class="rozet r-DISLANMIS">sanal / VPN</span>{% endif %}</td>
+<td class="mono">{{ a.ip }}<br><span class="soluk">{{ a.mask }} (/{{ a.prefix }})</span></td><td class="mono">{{ a.ag }}</td>
+<td class="mono">{{ a.aralik }}<br><span class="soluk">{{ a.adres_sayisi }} adres</span>{% if a.uyari %}<br><span style="color:var(--supheli)">{{ a.uyari }}</span>{% endif %}</td><td class="mono">{{ a.gateway or '-' }}</td>
+<td><form method="post" action="/tara" style="display:inline"><input type="hidden" name="aralik" value="{{ a.onerilen_tarama }}"><button>Tara</button></form>
+<form method="post" action="/aglar/ekle" style="display:inline"><input type="hidden" name="cidr" value="{{ a.ag }}"><input type="hidden" name="gateway" value="{{ a.gateway or '' }}"><input type="hidden" name="ad" value="{{ a.arayuz }}"><button class="ikincil">Kaydet</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="soluk">Ağ kartı okunamadı.</td></tr>{% endfor %}</table>
+<p class="soluk" style="margin:8px 0 0">Bir bilgisayar yalnızca bağlı olduğu VLAN'ı doğrudan tarayabilir. Diğer VLAN'ları aşağıdan ekleyin; onlar için router/core switch ARP tablosunu <a href="/ice-aktar">İçe Aktar</a> sayfasından yükleyebilirsiniz.</p></div>
+
+<h2>Kayıtlı ağlar / VLAN'lar</h2>
+<div class="kutu"><table><tr><th>VLAN</th><th>Ad</th><th>Ağ</th><th>Gateway</th><th>Kaynak</th><th></th></tr>
+{% for k in kayitli %}<tr><td>{{ k.vlan or '-' }}</td><td>{{ k.ad or '-' }}</td><td class="mono">{{ k.cidr }}</td><td class="mono">{{ k.gateway or '-' }}</td><td class="soluk">{{ k.kaynak }}</td>
+<td><form method="post" action="/tara" style="display:inline"><input type="hidden" name="aralik" value="{{ k.cidr }}"><button>Tara</button></form>
+<a class="dugme" style="background:transparent;border:1px solid var(--cizgi)" href="/bos-ip?aralik={{ k.cidr|urlencode }}">Boş IP</a>
+<form method="post" action="/aglar/sil" style="display:inline"><input type="hidden" name="cidr" value="{{ k.cidr }}"><button class="ikincil">Sil</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="soluk">Henüz kayıtlı ağ yok.</td></tr>{% endfor %}</table></div>
+
+<h2>VLAN listesini otomatik içe aktar</h2>
+<div class="kutu"><form method="post" action="/aglar/ice-aktar" enctype="multipart/form-data">
+<p class="soluk">Aşağıdakilerden birini yapıştırın; biçim otomatik tanınır:<br>
+• Core switch/router yapılandırması: Cisco <code>show running-config | section interface Vlan</code>, Aruba/HP <code>show running-config</code>, Huawei <code>display current-configuration interface Vlanif</code><br>
+• Windows DHCP kapsamları: <code>Get-DhcpServerv4Scope | Export-Csv kapsamlar.csv -NoTypeInformation</code><br>
+• Düz liste: her satırda <code>10.20.0.0/24 Muhasebe</code></p>
+<p><textarea name="metin" rows="8" style="width:100%"></textarea></p><p>ya da dosya: <input type="file" name="dosya"></p><button>İçe aktar</button></form></div>
+
+<h2>Elle ekle</h2>
+<div class="kutu"><form class="satir" method="post" action="/aglar/ekle"><label>Ağ<input name="cidr" required placeholder="10.20.0.0/24"></label>
+<label>VLAN<input name="vlan" size="5"></label><label>Ad<input name="ad" placeholder="Muhasebe"></label><label>Gateway<input name="gateway" placeholder="10.20.0.1"></label><button>Ekle</button></form></div>
+{% endblock %}

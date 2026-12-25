@@ -1,0 +1,11 @@
+{% extends "taban.html" %}{% block icerik %}
+<h1>Tarama #{{ t.id }} · <span class="mono">{{ t.aralik }}</span></h1>
+<p class="soluk">{{ t.yontem }} · {{ t.baslangic }} → {{ t.bitis }} · <a href="/tarama/{{ t.id }}/excel">Excel olarak indir</a></p>
+{% if t.sonuc|length <= 1024 %}<h2>IP haritası</h2><div class="kutu">
+<div class="lejant"><span class="rozet r-AKTIF">Aktif</span><span class="rozet r-BOS">Boş</span><span class="rozet r-CAKISMA">Çakışma</span><span class="rozet r-SUPHELI">Şüpheli</span><span class="rozet r-DISLANMIS">İzinli</span><span class="soluk">kesikli çerçeve: rezerve</span></div><br>
+<div class="harita">{% for s in t.sonuc %}<a class="{{ s.durum }} {% if s.ip in rezerve %}rez{% endif %}" href="/ip/{{ s.ip }}" title="{{ s.ip }} · {{ ETIKET[s.durum] }}{% if s.hostname %} · {{ s.hostname }}{% endif %}">{{ s.ip.split('.')[-1] }}</a>{% endfor %}</div></div>{% endif %}
+<h2>Liste</h2><p>Filtre: <a href="?">Tümü</a> · <a href="?filtre=CAKISMA">Çakışma</a> · <a href="?filtre=SUPHELI">Şüpheli</a> · <a href="?filtre=AKTIF">Aktif</a> · <a href="?filtre=BOS">Boş</a></p>
+<div class="kutu"><table><tr><th>IP</th><th>Durum</th><th>MAC / Üretici</th><th>Hostname</th><th>Açıklama</th></tr>
+{% for s in satirlar %}<tr><td><a class="mono" href="/ip/{{ s.ip }}">{{ s.ip }}</a></td><td><span class="rozet r-{{ s.durum }}">{{ ETIKET[s.durum] }}</span></td>
+<td>{% for m in s.macler %}<div><span class="mono">{{ m }}</span> <span class="soluk">{{ s.ureticiler[m] or '' }}</span></div>{% else %}<span class="soluk">-</span>{% endfor %}</td>
+<td>{{ s.hostname or '-' }}</td><td class="soluk">{{ s.aciklama }}</td></tr>{% endfor %}</table></div>{% endblock %}
