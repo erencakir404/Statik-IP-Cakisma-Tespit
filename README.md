@@ -146,4 +146,4 @@ GitHub Actions her değişiklikte testleri Linux ve Windows'ta çalıştırır v
 - Kullanıcı rolleri ve denetim kaydı
 
 ## Lisans
-MIT
+GNU GPL v3.0 (bkz. `LICENSE`)

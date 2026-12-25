@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Kurumsal ağlar için IP çakışma tespiti, boş IP bulma ve IP envanteri"
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "MIT"}
+license = {text = "GPL-3.0-or-later"}
 authors = [{name = "Eren Çakır"}]
 dependencies = [
   "scapy>=2.5",
