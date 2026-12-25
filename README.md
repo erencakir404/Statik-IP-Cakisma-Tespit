@@ -1,4 +1,4 @@
-# IP Çakışma Önleyici
+# Statik IP Çakışma Tespit
 
 Kurumsal ağlarda **IP çakışmalarını tespit eden**, statik atama için **güvenli boş IP öneren** ve
 **IP-MAC envanterini geçmişiyle tutan** bir ağ yönetim aracı. Ağ, sistem ve siber güvenlik
